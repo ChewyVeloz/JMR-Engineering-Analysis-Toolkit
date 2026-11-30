@@ -15,9 +15,9 @@ def calculate_stress(force_n, area_mm2):
 
 if __name__ == "__main__":
     print("JMR Engineering Analysis Toolkit")
-
-    force = 10000
-    area = 200
+  
+    force = float(input("Enter applied force (N): "))
+    area = float(input("Enter cross-sectional area (mm²): "))
 
     stress = calculate_stress(force, area)
 
