@@ -35,7 +35,6 @@ This is a simplified uniaxial yield-based calculation, not a complete structural
 - Matplotlib (install with: python -m pip install matplotlib)
 - Python 3.14 or compatible Python 3 version
 - Git
-- No external Python packages required
 
 ## Running the Application
 
@@ -46,6 +45,32 @@ python main.py
 ```
 
 Follow the prompts to enter force, area, and yield strength.
+
+### Integrated Graph Generation
+
+The main calculator supports engineering graph generation.
+
+Run the application:
+
+```bash
+python main.py
+```
+
+Enter the applied force and cross-sectional area,
+then select a material.
+
+Supported materials:
+- A36 Steel
+- Aluminum 6061-T6
+- Custom material yield strength
+
+When prompted, enter `y` to generate the graph.
+
+The graph is saved to:
+`plots/stress_vs_force.png`
+
+The project includes 26 automated tests.
+
 
 ### Material Selection
 
@@ -94,7 +119,7 @@ Run the test suite:
 python -m unittest -v
 ```
 
-The current suite contains 24 automated tests.
+The current suite contains 26 automated tests.
 
 ## Development Roadmap
 

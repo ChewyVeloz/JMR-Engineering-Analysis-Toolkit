@@ -87,3 +87,32 @@ if __name__ == "__main__":
     print(f"Average axial stress: {stress:.2f} MPa")
     print(f"Factor of Safety: {factor_of_safety:.2f}")
 
+
+    while True:
+        graph_choice = input(
+            "\nGenerate stress-versus-force graph? (y/n): "
+        ).strip().lower()
+
+        if graph_choice in ("y", "yes"):
+            from visualization import plot_stress_vs_force
+
+            if selection == "3":
+                graph_material = "Custom Material"
+            else:
+                graph_material = material_name
+
+            plot_stress_vs_force(
+                area_mm2=area,
+                material_name=graph_material,
+                yield_strength_mpa=yield_strength
+            )
+            break
+
+        elif graph_choice in ("n", "no"):
+            print("Graph generation skipped.")
+            break
+
+        else:
+            print("Invalid choice. Please enter y or n.")
+
+

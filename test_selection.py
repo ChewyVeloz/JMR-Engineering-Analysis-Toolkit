@@ -24,21 +24,21 @@ class TestMaterialSelection(unittest.TestCase):
         return result.stdout
 
     def test_a36_steel_selection(self):
-        output = self.run_calculator(["15000", "300", "1"])
+        output = self.run_calculator(["15000", "300", "1", "n"])
         self.assertIn("Selected material: A36 Steel", output)
         self.assertIn("Factor of Safety: 5.00", output)
 
     def test_aluminum_selection(self):
-        output = self.run_calculator(["15000", "300", "2"])
+        output = self.run_calculator(["15000", "300", "2", "n"])
         self.assertIn("Selected material: Aluminum 6061-T6", output)
         self.assertIn("Factor of Safety: 5.52", output)
 
     def test_custom_material_selection(self):
-        output = self.run_calculator(["15000", "300", "3", "400"])
+        output = self.run_calculator(["15000", "300", "3", "400", "n"])
         self.assertIn("Factor of Safety: 8.00", output)
 
     def test_invalid_material_selection(self):
-        output = self.run_calculator(["15000", "300", "9", "1"])
+        output = self.run_calculator(["15000", "300", "9", "1", "n"])
         self.assertIn("Invalid selection", output)
         self.assertIn("Factor of Safety: 5.00", output)
 

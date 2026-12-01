@@ -8,14 +8,20 @@ from main import calculate_stress
 from materials import get_material
 
 
-def plot_stress_vs_force(area_mm2=300, material_name="A36 Steel"):
+def plot_stress_vs_force(area_mm2=300, material_name="A36 Steel", yield_strength_mpa=None):
     """Plot axial stress versus applied tensile force."""
 
     if area_mm2 <= 0:
         raise ValueError("Cross-sectional area must be positive.")
 
-    material = get_material(material_name)
-    yield_strength = material["yield_strength_mpa"]
+    
+    if yield_strength_mpa is None:
+        material = get_material(material_name)
+        yield_strength = material["yield_strength_mpa"]
+    else:
+        if yield_strength_mpa <= 0:
+            raise ValueError("Yield strength must be positive.")
+        yield_strength = yield_strength_mpa
 
     forces = list(range(0, 90001, 5000))
 
