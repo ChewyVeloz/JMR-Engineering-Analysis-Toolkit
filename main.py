@@ -3,6 +3,7 @@
 
 Initial module: axial stress calculator.
 """
+import math
 
 
 def calculate_stress(force_n, area_mm2):
@@ -23,12 +24,31 @@ def calculate_factor_of_safety(stress_mpa, yield_strength_mpa):
     return yield_strength_mpa / abs(stress_mpa)
 
 
+def read_number(prompt, positive=False, nonzero=False):
+    """Read and validate a numeric input."""
+    while True:
+        try:
+            value = float(input(prompt))
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+            continue
+
+        if not math.isfinite(value):
+            print("Please enter a finite number.")
+        elif positive and value <= 0:
+            print("Value must be greater than zero.")
+        elif nonzero and value == 0:
+            print("Value cannot be zero.")
+        else:
+            return value
+
 if __name__ == "__main__":
     print("JMR Engineering Analysis Toolkit")
   
-    force = float(input("Enter applied force (N): "))
-    area = float(input("Enter cross-sectional area (mm²): "))
-    yield_strength = float(input("Enter material yield strength (MPa): "))
+    force = read_number("Enter applied force (N): ", nonzero=True)
+    area = read_number("Enter cross-sectional area (mm²): ", positive=True)
+    yield_strength = read_number("Enter material yield strength (MPa): ", positive=True)
+
 
     stress = calculate_stress(force, area)
     factor_of_safety = calculate_factor_of_safety(stress, yield_strength)
