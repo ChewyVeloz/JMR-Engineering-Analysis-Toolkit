@@ -4,6 +4,7 @@
 Initial module: axial stress calculator.
 """
 import math
+from materials import get_material
 
 
 def calculate_stress(force_n, area_mm2):
@@ -47,7 +48,35 @@ if __name__ == "__main__":
   
     force = read_number("Enter applied force (N): ", nonzero=True)
     area = read_number("Enter cross-sectional area (mm²): ", positive=True)
-    yield_strength = read_number("Enter material yield strength (MPa): ", positive=True)
+    print("\nSelect a material:")
+    print("1. A36 Steel")
+    print("2. Aluminum 6061-T6")
+    print("3. Enter custom yield strength")
+
+    while True:
+        selection = input("Enter selection (1-3): ").strip()
+
+        if selection == "1":
+            material_name = "A36 Steel"
+        elif selection == "2":
+            material_name = "Aluminum 6061-T6"
+        elif selection == "3":
+            yield_strength = read_number(
+                "Enter material yield strength (MPa): ",
+                positive=True
+            )
+            break
+        else:
+            print("Invalid selection. Please enter 1, 2, or 3.")
+            continue
+
+        material = get_material(material_name)
+        yield_strength = material["yield_strength_mpa"]
+
+        print(f"Selected material: {material_name}")
+        print(f"Reference yield strength: {yield_strength} MPa")
+        print(material["note"])
+        break
 
 
     stress = calculate_stress(force, area)

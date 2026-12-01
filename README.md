@@ -5,6 +5,7 @@ A Python-based mechanical engineering analysis project developed to automate fun
 
 ## Features
 
+- Engineering materials library with automatic yield-strength selection
 - Axial tensile and compressive stress calculations
 - Simplified yield-based factor of safety
 - Interactive engineering inputs
@@ -44,6 +45,20 @@ python main.py
 
 Follow the prompts to enter force, area, and yield strength.
 
+### Material Selection
+
+The application supports three material options:
+
+1. A36 Steel — Reference yield strength: 250 MPa
+2. Aluminum 6061-T6 — Reference yield strength: 276 MPa
+3. Custom material — Enter your own yield strength
+
+The calculator automatically retrieves reference yield strength
+for predefined materials and uses it to calculate the factor of safety.
+
+Material properties are educational references and must be
+verified against applicable specifications before engineering use.
+
 ## Automated Tests
 
 Run the test suite:
@@ -52,11 +67,11 @@ Run the test suite:
 python -m unittest -v
 ```
 
-The current suite contains 13 automated tests.
+The current suite contains 21 automated tests.
 
 ## Development Roadmap
 
-- Material properties database
+- Expand materials database with verified property sources
 - Additional stress and strain calculations
 - Engineering data visualization
 - Technical report generation
