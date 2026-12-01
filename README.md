@@ -5,6 +5,7 @@ A Python-based mechanical engineering analysis project developed to automate fun
 
 ## Features
 
+- Engineering data visualization using Matplotlib
 - Engineering materials library with automatic yield-strength selection
 - Axial tensile and compressive stress calculations
 - Simplified yield-based factor of safety
@@ -31,6 +32,7 @@ This is a simplified uniaxial yield-based calculation, not a complete structural
 
 ## Requirements
 
+- Matplotlib (install with: python -m pip install matplotlib)
 - Python 3.14 or compatible Python 3 version
 - Git
 - No external Python packages required
@@ -59,6 +61,31 @@ for predefined materials and uses it to calculate the factor of safety.
 Material properties are educational references and must be
 verified against applicable specifications before engineering use.
 
+### Engineering Data Visualization
+
+Generate an axial stress versus applied force graph:
+
+```bash
+python visualization.py
+```
+
+The program displays the graph and saves an image to:
+
+`plots/stress_vs_force.png`
+
+The graph includes:
+- Axial stress versus applied force
+- A36 Steel reference yield strength
+- Engineering units and labeled axes
+
+### Example Engineering Graph
+
+![Axial Stress Analysis](plots/stress_vs_force.png)
+
+Material properties are educational references and are not
+certified design allowables.
+
+
 ## Automated Tests
 
 Run the test suite:
@@ -67,7 +94,7 @@ Run the test suite:
 python -m unittest -v
 ```
 
-The current suite contains 21 automated tests.
+The current suite contains 24 automated tests.
 
 ## Development Roadmap
 
