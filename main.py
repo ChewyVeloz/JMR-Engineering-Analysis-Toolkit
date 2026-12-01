@@ -115,4 +115,33 @@ if __name__ == "__main__":
         else:
             print("Invalid choice. Please enter y or n.")
 
+    while True:
+        report_choice = input(
+            "\nGenerate engineering PDF report? (y/n): "
+        ).strip().lower()
+
+        if report_choice in ("y", "yes"):
+            from report import generate_report
+
+            report_material = (
+                "Custom Material" if selection == "3" else material_name
+            )
+
+            pdf_path = generate_report(
+                material_name=report_material,
+                force_n=force,
+                area_mm2=area,
+                yield_strength_mpa=yield_strength,
+            )
+
+            print(f"PDF report saved to: {pdf_path}")
+            break
+
+        elif report_choice in ("n", "no"):
+            print("PDF report skipped.")
+            break
+
+        else:
+            print("Invalid choice. Please enter y or n.")
+            
 

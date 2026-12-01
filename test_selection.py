@@ -13,7 +13,7 @@ class TestMaterialSelection(unittest.TestCase):
 
         result = subprocess.run(
             [sys.executable, "main.py"],
-            input="\n".join(inputs) + "\n",
+            input="\n".join(inputs + ["n"]) + "\n",
             text=True,
             capture_output=True,
             cwd=project_folder,

@@ -13,7 +13,7 @@ class TestGraphIntegration(unittest.TestCase):
 
         with patch(
             "builtins.input",
-            side_effect=["15000", "300", "3", "400", "y"]
+            side_effect=["15000", "300", "3", "400", "y", "n"]
         ), patch(
             "visualization.plot_stress_vs_force"
         ) as mock_graph, redirect_stdout(output):
@@ -33,7 +33,7 @@ class TestGraphIntegration(unittest.TestCase):
 
         with patch(
             "builtins.input",
-            side_effect=["15000", "300", "1", "n"]
+            side_effect=["15000", "300", "1", "n", "n"]
         ), patch(
             "visualization.plot_stress_vs_force"
         ) as mock_graph, redirect_stdout(output):
