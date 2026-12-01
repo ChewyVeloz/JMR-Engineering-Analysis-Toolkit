@@ -1,6 +1,6 @@
 
 import unittest
-from main import calculate_stress
+from main import calculate_stress, calculate_factor_of_safety
 
 
 class TestAxialStress(unittest.TestCase):
@@ -24,3 +24,25 @@ class TestAxialStress(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+class TestFactorOfSafety(unittest.TestCase):
+
+    def test_factor_of_safety(self):
+        result = calculate_factor_of_safety(50, 250)
+        self.assertAlmostEqual(result, 5.0)
+
+    def test_compressive_factor_of_safety(self):
+        result = calculate_factor_of_safety(-50, 250)
+        self.assertAlmostEqual(result, 5.0)
+
+    def test_zero_stress(self):
+        with self.assertRaises(ValueError):
+            calculate_factor_of_safety(0, 250)
+
+    def test_zero_yield_strength(self):
+        with self.assertRaises(ValueError):
+            calculate_factor_of_safety(50, 0)
+
+    def test_negative_yield_strength(self):
+        with self.assertRaises(ValueError):
+            calculate_factor_of_safety(50, -250)
+
