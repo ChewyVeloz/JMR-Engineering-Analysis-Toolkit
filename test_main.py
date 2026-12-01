@@ -22,8 +22,7 @@ class TestAxialStress(unittest.TestCase):
             calculate_stress(10000, -200)
 
 
-if __name__ == "__main__":
-    unittest.main()
+
 class TestFactorOfSafety(unittest.TestCase):
 
     def test_factor_of_safety(self):
@@ -46,3 +45,6 @@ class TestFactorOfSafety(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_factor_of_safety(50, -250)
 
+
+if __name__ == "__main__":
+    unittest.main()
