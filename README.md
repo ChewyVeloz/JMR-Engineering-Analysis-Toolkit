@@ -136,3 +136,65 @@ Developed and maintained by Jose Ramirez.
 JMR Applied Technologies LLC
 
 https://jmrappliedtechnologies.com
+
+
+## Windows Desktop Application
+
+The JMR Engineering Analysis Toolkit includes a graphical
+desktop application developed with Python and Tkinter.
+
+### Features
+
+- Axial tensile and compressive stress calculations
+- Yield-based factor of safety calculations
+- A36 Steel and Aluminum 6061-T6 material selection
+- Custom material yield strength
+- Interactive stress-versus-force graph generation
+- Automated PDF engineering analysis reports
+- Input validation and error handling
+- Reset Inputs functionality
+- 27 automated unit and integration tests
+
+### Running from Python
+
+```bash
+python gui.py
+```
+
+### Windows Executable
+
+The Windows executable is packaged using PyInstaller.
+
+Application:
+JMR-Engineering-Analysis-Toolkit.exe
+
+Users can run the packaged executable without separately
+installing Python.
+
+### Generated Engineering Files
+
+Graphs are saved in:
+
+Documents/JMR Engineering Analysis Toolkit/plots/
+
+PDF reports are saved in:
+
+Documents/JMR Engineering Analysis Toolkit/reports/
+
+### Engineering Limitations
+
+This software is intended for educational and preliminary
+engineering calculations.
+
+Material properties must be verified before professional use.
+
+The software does not perform a complete structural safety
+assessment, including buckling, fatigue, stress concentrations,
+or other failure modes.
+
+### Version
+
+Version 1.0.0 - Initial Windows Desktop Release
+
+Developed by JMR Applied Technologies LLC
+https://jmrappliedtechnologies.com

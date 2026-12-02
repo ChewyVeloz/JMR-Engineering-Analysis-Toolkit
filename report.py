@@ -26,10 +26,10 @@ def generate_report(material_name, force_n, area_mm2, yield_strength_mpa):
     factor_of_safety = calculate_factor_of_safety(
         stress, yield_strength_mpa
     )
-
-    report_folder = Path(__file__).resolve().parent / "reports"
-    report_folder.mkdir(exist_ok=True)
-
+ 
+    report_folder = Path.home() / "Documents" / "JMR Engineering Analysis Toolkit" / "reports"
+    report_folder.mkdir(parents=True, exist_ok=True)
+    
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     report_path = report_folder / f"JMR_Analysis_{timestamp}.pdf"
 

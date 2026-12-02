@@ -20,12 +20,18 @@ class TestVisualization(unittest.TestCase):
         with self.assertRaises(ValueError):
             plot_stress_vs_force(material_name="Unknown Material")
 
+   
     def test_graph_saved(self):
         with TemporaryDirectory() as folder:
-            output_file = Path(folder) / "plots" / "stress_vs_force.png"
+            output_file = (
+                Path(folder)
+                / "Documents"
+                / "JMR Engineering Analysis Toolkit"
+                / "plots"
+                / "stress_vs_force.png"
+            )
 
-            with patch("visualization.Path") as mock_path:
-                mock_path.return_value.resolve.return_value.parent = Path(folder)
+            with patch("visualization.Path.home", return_value=Path(folder)):
                 with patch("visualization.plt.show"):
                     plot_stress_vs_force()
 

@@ -50,9 +50,10 @@ def plot_stress_vs_force(area_mm2=300, material_name="A36 Steel", yield_strength
     ax.set_ylabel("Axial Stress (MPa)")
     ax.grid(True)
     ax.legend()
+  
+    output_folder = Path.home() / "Documents" / "JMR Engineering Analysis Toolkit" / "plots"  
+    output_folder.mkdir(parents=True, exist_ok=True)
 
-    output_folder = Path(__file__).resolve().parent / "plots"
-    output_folder.mkdir(exist_ok=True)
 
     output_file = output_folder / "stress_vs_force.png"
 
